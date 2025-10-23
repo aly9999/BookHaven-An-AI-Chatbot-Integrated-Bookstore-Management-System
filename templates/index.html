@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Book Haven Online Bookstore</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link
+        rel="stylesheet"
+        href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css"
+    />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="/static/css/index.css">
+    <link rel="icon" type="image" href="/static/media/bookhaven-logo.png">
+</head>
+
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="logo">
+                <img src="/static/media/bookhaven-logo.png" alt="Logo" class="logo-img" style="height:40px;">
+                <span class="logo-text" style="vertical-align:middle;">BookHaven</span>
+            </div>
+            <div class="mobile-menu-toggle" onclick="toggleMobileMenu()">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+            <nav class="nav" id="mobileNav">
+                <a href="{% url 'user_panel:about' %}" class="nav-link">About</a>
+                <a href="{% url 'user_panel:contact' %}" class="nav-link">Contact</a>
+                <a href="{% url 'login' %}" class="nav-link">Sign In</a>
+                <a href="{% url 'register' %}"><button class="btn-primary">Get Started</button></a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Index Section -->
+    <section class="index">
+        <div class="container">
+            <div class="index-content">
+                <div class="index-text">
+                    <h1>Welcome to Book Haven!</h1>
+                    <p><b>Your Sanctuary for Stories</b>
+                    <br>Step into a world where every shelf holds a new adventure, 
+                    and every page brings you closer to wonder. Whether you're looking
+                    for timeless classics, the latest bestsellers, or hidden indie gems, 
+                    Book Haven is your cozy corner for all things literary.
+                    <br>Browse. Discover. Escape.</p>
+                    <div class="user-avatars">
+                        <div class="avatar avatar-1">
+                            <img src="{% static 'accounts/images/index_avatar1.png' %}" alt="img"/>
+                        </div>
+                        <div class="avatar avatar-2">
+                            <img src="{% static 'accounts/images/index_avatar2.png' %}" alt="img"/>
+                        </div>
+                        <div class="avatar avatar-3">
+                            <img src="{% static 'accounts/images/index_avatar3.png' %}" alt="img"/>
+                        </div>
+                        <span class="user-count">Join our growing team</span>
+                    </div>
+                    <a href="#featured" class="btn">SHOP NOW!</a>
+                </div>
+                <div class="index-slider">
+                    <div class="swiper books-slider">
+                        <div class="swiper-wrapper">
+                            <a href="#" class="swiper-slide"><img src="/static/media/2.png"></a>
+                            <a href="#" class="swiper-slide"><img src="/static/media/3.png"></a>
+                            <a href="#" class="swiper-slide"><img src="/static/media/5.png"></a>
+                            <a href="#" class="swiper-slide"><img src="/static/media/6.png"></a>
+                            <a href="#" class="swiper-slide"><img src="/static/media/4.png"></a>
+                            <a href="#" class="swiper-slide"><img src="/static/media/1.png"></a>
+                        </div>
+                        <img src="/static/media/stand.png" class="stand" alt="Book Stand">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+
+    <script src="/static/js/scripts.js"></script>
+
+    <!-- Features Section -->
+    <section class="features">
+        <div class="container">
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon mission"><i class="fa-solid fa-shopping-cart"></i></div>
+                    <h3>Easy Ordering System</h3>
+                    <p>Browse, select, and order books with just a few clicks — hassle-free and user-friendly.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon vision"><i class="fa-solid fa-search"></i></div>
+                    <h3>Smart Book Search & Filters</h3>
+                    <p>Quickly find books by title, author, genre, or availability. Advanced filters make discovery fast and intuitive.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon values"><i class="fa-solid fa-truck-fast"></i></div>
+                    <h3>Pick-Up or Delivery Options</h3>
+                    <p>✓ Pick up from our store or library counter
+                        ✓ Get books delivered straight to your door</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- featured-books Section -->
+    <section class="featured-books">
+        <h2><span>Featured</span> Books</h2>
+        <p class="subtitle">
+        From timeless classics to modern masterpieces, find the perfect read for every moment
+        </p>
+
+        <!-- Swiper Container -->
+        <div class="swiper book-slider">
+        <div class="swiper-wrapper">
+            <div class="swiper-slide book-card">
+            <div class="book-cover">
+                <img src="/static/media/book1.jpg">
+            </div>
+            <h3>Into the Unknown</h3>
+            <span class="genre">Fiction</span>
+            <p class="desc">A gripping saga of survival in uncharted lands</p>
+            <span class="price">$10.00</span>
+            </div>
+
+            <div class="swiper-slide book-card">
+            <div class="book-cover">
+                <img src="/static/media/book2.jpg">
+            </div>
+            <h3>Mystic Tales</h3>
+            <span class="genre">Fiction</span>
+            <p class="desc">A collection of enchanting stories full of wonder.</p>
+            <span class="price">$15.00</span>
+            </div>
+
+            <div class="swiper-slide book-card">
+            <div class="book-cover">
+                <img src="https://via.placeholder.com/220x300/cccccc/333333?text=Book+3" alt="Book 3">
+            </div>
+            <h3>The Time Traveler's...</h3>
+            <span class="genre">Fiction</span>
+            <p class="desc">Embark on a journey through time to save humanity.</p>
+            <span class="price">$10.00</span>
+            </div>
+
+            <div class="swiper-slide book-card">
+            <div class="book-cover">
+                <img src="https://via.placeholder.com/220x300/cccccc/333333?text=Book+4" alt="Book 4">
+            </div>
+            <h3>Eternal Love</h3>
+            <span class="genre">Fiction</span>
+            <p class="desc">A heartwarming romance that transcends time and space.</p>
+            <span class="price">$5.00</span>
+            </div>
+
+            <div class="swiper-slide book-card">
+            <div class="book-cover">
+                <img src="https://via.placeholder.com/220x300/cccccc/333333?text=Book+5" alt="Book 5">
+            </div>
+            <h3>Shadows of the Past</h3>
+            <span class="genre">Fiction</span>
+            <p class="desc">Unravel secrets hidden deep within a mysterious forest.</p>
+            <span class="price">$15.00</span>
+            </div>
+        </div>
+
+        <!-- Swiper Pagination -->
+        <div class="swiper-pagination"></div>
+        <div class="swiper-button-prev"></div>
+        <div class="swiper-button-next"></div>
+        </div>
+    </section>
+
+    <!-- Swiper JS -->
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+
+    <!-- Swiper Initialization -->
+    <script src="/static/js/scripts.js"></script>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>BookHaven</h4>
+                    <p>Revolutionizing system management for businesses worldwide.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="{% url 'user_panel:about' %}">About</a></li>
+                        <li><a href="{% url 'user_panel:contact' %}">Contact</a></li>
+                        <li><a href="{% url 'user_panel:terms' %}">Terms of Service</a></li>
+                        <li><a href="{% url 'user_panel:privacy' %}">Privacy Policy</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Contact</h4>
+                    <p><i class="fa-solid fa-envelope"></i> info@BookHaven.com</p>
+                    <p><i class="fa-solid fa-phone"></i> +1(555) 123-4567</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Follow Us</h4>
+                    <div class="social-links">
+                        <a href="https://facebook.com" class="social-link" target="_blank" rel="noopener"><i class="fab fa-facebook-f"></i></a>
+                        <a href="https://twitter.com" class="social-link" target="_blank" rel="noopener"><i class="fab fa-twitter"></i></a>
+                        <a href="https://instagram.com" class="social-link" target="_blank" rel="noopener"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2025 BookHaven. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        function toggleMobileMenu() {
+            const nav = document.getElementById('mobileNav');
+            nav.classList.toggle('active');
+        }
+    </script>
+</body>
